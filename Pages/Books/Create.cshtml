@@ -1,5 +1,7 @@
 ﻿@page
 @model Sandor_Denisa_Lab2.Pages.Books.CreateModel
+@using Sandor_Denisa_Lab2.Models
+@using System.Linq
 
 @{
     ViewData["Title"] = "Create";
@@ -34,6 +36,47 @@
                     <option value="">-- Select publisher --</option>
                 </select>
                 <span asp-validation-for="Book.PublisherID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <div class="table">
+                    <table>
+                        @{
+                            var categories = Model.AssignedCategoryDataList ?? Enumerable.Empty<AssignedCategoryData>();
+                            int cnt = 0;
+                        }
+
+                        @foreach (var cat in categories)
+                        {
+                            if (cnt % 3 == 0)
+                            {
+                                @:<tr>
+                            }
+                            <td>
+                                <input type="checkbox"
+                                       name="selectedCategories"
+                                       value="@cat.CategoryID"
+                                       @(cat.Assigned ? "checked" : "") />
+                                <span class="mx-2">@(cnt + 1).</span> @cat.Name
+                            </td>
+                            cnt++;
+                            if (cnt % 3 == 0)
+                            {
+                                @:</tr>
+                            }
+                        }
+
+                        @* Close the last row if it wasn't closed (when items % 3 != 0) *@
+                        @if (cnt % 3 != 0)
+                        {
+                            @:<tr>
+                            @for (int i = 0; i < 3 - (cnt % 3); i++)
+                            {
+                                @:<td></td>
+                            }
+                            @:</tr>
+                        }
+                    </table>
+                </div>
             </div>
             <div class="form-group">
                 <label asp-for="Book.AuthorID" class="control-label">Author</label>

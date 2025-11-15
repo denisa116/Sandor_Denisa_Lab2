@@ -12,6 +12,14 @@ namespace Sandor_Denisa_Lab2.Models
         [Display(Name = "Last Name")]
         public string LastName { get; set; }
 
+        public string FullName
+        {
+            get
+            {
+                return FirstName + " " + LastName;
+            }
+        }
+
         public ICollection<Book>? Books { get; set; } 
     }
 }
